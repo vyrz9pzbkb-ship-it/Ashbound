@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120f1b">
+<title>Ashbound — Um RPG de Fantasia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=MedievalSharp&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Barra superior, sempre acessível durante a jornada -->
+  <header id="topbar">
+    <span class="topbar-title">Ashbound</span>
+    <div class="topbar-actions">
+      <button id="topbar-status-btn" class="icon-btn" title="Status">👤</button>
+      <button id="topbar-menu-btn" class="icon-btn" title="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- ===================== TELA INICIAL ===================== -->
+  <section id="screen-title" class="screen active">
+    <div class="title-wrap">
+      <h1 class="game-title">Ashbound</h1>
+      <p class="game-subtitle">Um RPG de fantasia por turnos</p>
+      <div class="title-emblem">⚔️🛡️🔮</div>
+      <div class="title-buttons">
+        <button id="btn-new-journey" class="btn-primary">Nova Jornada</button>
+        <button id="btn-continue" class="btn-secondary" style="display:none;">Continuar</button>
+        <button id="btn-challenge-friend" class="btn-tertiary">Desafiar um Amigo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CRIAÇÃO DE PERSONAGEM ===================== -->
+  <section id="screen-create" class="screen">
+    <div class="panel">
+      <h2 class="screen-heading">Crie seu Herói</h2>
+      <label class="field-label" for="hero-name-input">Nome do herói</label>
+      <input id="hero-name-input" class="text-input" type="text" maxlength="18" placeholder="Digite um nome...">
+
+      <label class="field-label">Escolha uma classe</label>
+      <div id="class-cards" class="class-cards"></div>
+
+      <div class="create-actions">
+        <button id="btn-back-from-create" class="btn-secondary">← Voltar</button>
+        <button id="btn-start-journey" class="btn-primary" disabled>Começar a Jornada</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HISTÓRIA ===================== -->
+  <section id="screen-story" class="screen">
+    <div class="story-wrap">
+      <p id="story-chapter-label" class="chapter-label"></p>
+      <div class="story-illustration"><span id="story-image">📜</span></div>
+      <div class="story-box">
+        <p id="story-text" class="story-text"></p>
+      </div>
+      <div id="story-choices" class="story-choices"></div>
+    </div>
+  </section>
+
+  <!-- ===================== COMBATE ===================== -->
+  <section id="screen-battle" class="screen">
+    <div class="battle-wrap">
+      <p id="battle-mode-label" class="chapter-label"></p>
+
+      <div class="battle-field">
+        <div class="combatant combatant-enemy">
+          <div class="combatant-emoji" id="battle-enemy-emoji">👹</div>
+          <div class="combatant-name" id="battle-enemy-name">Inimigo</div>
+          <div id="battle-enemy-hp" class="hp-wrap"></div>
+        </div>
+        <div class="vs-divider">⚔️</div>
+        <div class="combatant combatant-hero">
+          <div class="combatant-emoji" id="battle-hero-emoji">🗡️</div>
+          <div class="combatant-name" id="battle-hero-name">Herói</div>
+          <div id="battle-hero-hp" class="hp-wrap"></div>
+        </div>
+      </div>
+
+      <div id="battle-log" class="battle-log"></div>
+
+      <div class="battle-actions">
+        <button id="btn-attack" class="action-btn">⚔️ Atacar</button>
+        <button id="btn-skill" class="action-btn">✨ Habilidade</button>
+        <button id="btn-item" class="action-btn">🎒 Usar Item</button>
+        <button id="btn-flee" class="action-btn action-btn-muted">🏃 Fugir</button>
+        <button id="btn-giveup" class="action-btn action-btn-muted">🏳️ Desistir</button>
+      </div>
+
+      <div id="battle-item-menu" class="popup-panel">
+        <div class="popup-header">
+          <span>Itens</span>
+          <button id="battle-item-menu-close" class="icon-btn">✕</button>
+        </div>
+        <div id="battle-item-list" class="popup-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VILA / LOJA ===================== -->
+  <section id="screen-village" class="screen">
+    <div class="panel">
+      <h2 id="village-title" class="screen-heading">A Vila</h2>
+      <p class="gold-display">🪙 Ouro: <span id="village-gold">0</span></p>
+
+      <h3 class="sub-heading">Loja</h3>
+      <div id="shop-list" class="shop-list"></div>
+
+      <h3 class="sub-heading">Inventário &amp; Equipamento</h3>
+      <div id="village-inventory"></div>
+
+      <button id="btn-village-continue" class="btn-primary continue-journey-btn">Continuar Jornada →</button>
+    </div>
+  </section>
+
+  <!-- ===================== DESAFIAR UM AMIGO ===================== -->
+  <section id="screen-challenge-menu" class="screen">
+    <div class="panel">
+      <h2 class="screen-heading">Desafio de Chefe ⚔️</h2>
+      <p id="challenge-intro-text" class="info-text"></p>
+
+      <label class="field-label">Escolha o chefe</label>
+      <div id="challenge-boss-list" class="boss-list"></div>
+
+      <label class="field-label">Escolha sua classe</label>
+      <div id="challenge-class-list" class="class-cards"></div>
+
+      <label class="field-label" for="challenge-name-input">Seu nome</label>
+      <input id="challenge-name-input" class="text-input" type="text" maxlength="18" placeholder="Digite seu nome...">
+
+      <div class="create-actions">
+        <button id="btn-challenge-back" class="btn-secondary">← Voltar</button>
+        <button id="btn-challenge-action" class="btn-primary" disabled>Criar Desafio 🔗</button>
+      </div>
+
+      <div id="challenge-link-box" class="challenge-link-box hidden">
+        <p class="info-text">Envie este link para o seu amigo:</p>
+        <p id="challenge-link-text" class="link-text"></p>
+        <div class="create-actions">
+          <button id="btn-share-challenge-link" class="btn-secondary">📤 Compartilhar Link</button>
+          <button id="btn-fight-created-challenge" class="btn-primary">Enfrentar o Chefe Agora ⚔️</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTADO DO DESAFIO ===================== -->
+  <section id="screen-challenge-result" class="screen">
+    <div class="panel">
+      <h2 class="screen-heading">Resultado do Desafio</h2>
+      <div id="challenge-result-summary" class="result-summary"></div>
+
+      <h3 class="sub-heading">Placar</h3>
+      <div id="challenge-leaderboard" class="leaderboard"></div>
+      <p id="challenge-result-verdict" class="verdict-text"></p>
+
+      <h3 class="sub-heading">Compartilhar meu resultado</h3>
+      <p class="info-text">Envie este código para o seu amigo comparar o desempenho dele com o seu.</p>
+      <textarea id="challenge-share-code" class="code-box" readonly rows="2"></textarea>
+      <div class="create-actions">
+        <button id="btn-copy-result-code" class="btn-secondary">📋 Copiar Código</button>
+        <button id="btn-share-result-code" class="btn-secondary">📤 Compartilhar</button>
+      </div>
+
+      <h3 class="sub-heading">Inserir resultado do amigo</h3>
+      <p class="info-text">Cole aqui o código que o seu amigo te enviou para comparar os resultados.</p>
+      <textarea id="import-result-input" class="code-box" rows="2" placeholder="Cole o código aqui..."></textarea>
+      <div class="create-actions">
+        <button id="btn-import-result" class="btn-primary">Comparar Resultado</button>
+      </div>
+
+      <button id="btn-challenge-result-menu" class="btn-secondary back-to-menu-btn">Voltar ao Menu Principal</button>
+    </div>
+  </section>
+
+  <!-- ===================== FINAL ===================== -->
+  <section id="screen-ending" class="screen">
+    <div class="title-wrap">
+      <h1 class="game-title small">Vitória!</h1>
+      <div class="title-emblem">🏆</div>
+      <p id="ending-text" class="ending-text"></p>
+      <div id="ending-stats" class="ending-stats"></div>
+      <div class="title-buttons">
+        <button id="btn-ending-title" class="btn-primary">Voltar ao Menu Principal</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== MODAIS ===================== -->
+<div id="modal-status" class="modal">
+  <div class="modal-card">
+    <div class="popup-header">
+      <span>Status do Herói</span>
+      <button id="modal-status-close" class="icon-btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="status-name-line"><span id="status-name"></span> — <span id="status-class"></span></p>
+      <p>Nível <span id="status-level"></span></p>
+      <div id="status-hp" class="hp-wrap"></div>
+      <div class="xp-bar"><div id="status-xp-bar" class="xp-fill"></div></div>
+      <p id="status-xp-text" class="xp-text"></p>
+      <div class="status-stats-grid">
+        <div>⚔️ Ataque: <span id="status-atk"></span></div>
+        <div>🛡️ Defesa: <span id="status-def"></span></div>
+        <div>💨 Velocidade: <span id="status-spd"></span></div>
+        <div>🎯 Crítico: <span id="status-crit"></span></div>
+      </div>
+      <p class="gold-display">🪙 Ouro: <span id="status-gold"></span></p>
+      <div id="status-inventory"></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-menu" class="modal">
+  <div class="modal-card">
+    <div class="popup-header">
+      <span>Menu</span>
+      <button id="modal-menu-close" class="icon-btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <button id="menu-save-btn" class="btn-primary full-width">💾 Salvar Jogo</button>
+      <button id="menu-title-btn" class="btn-secondary full-width">🏠 Voltar ao Menu Principal</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-battle-result" class="modal">
+  <div class="modal-card">
+    <h3 class="result-title"></h3>
+    <div class="result-extra"></div>
+    <button class="btn-primary full-width result-continue-btn">Continuar →</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/story.js"></script>
+<script src="js/challenge.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
